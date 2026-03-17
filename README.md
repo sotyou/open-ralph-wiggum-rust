@@ -1,103 +1,120 @@
 # open-ralph-wiggum-rust
 
-`open-ralph-wiggum-rust` is a Rust rewrite of
-[`open-ralph-wiggum`](https://github.com/Th0rgal/open-ralph-wiggum).
+Rust rewrite of [`open-ralph-wiggum`](https://github.com/Th0rgal/open-ralph-wiggum).
 
-The goal is to preserve the original CLI behavior and `.ralph` workflow while
-moving the implementation into a Rust codebase.
+This project ports the original TypeScript CLI to Rust while keeping the same
+core idea: an iterative agent loop with `.ralph` state, task tracking, context
+injection, and status reporting.
 
-Status: alpha, with parity against the upstream TypeScript project still in
-progress.
+Status: alpha. The core loop and CLI are working, but parity with the upstream
+project is still in progress.
 
-The project already includes the main loop, `.ralph` state handling,
-task/context commands, status reporting, and runtime tests. The remaining work
-is mostly parity polish against the upstream TypeScript implementation.
+## What It Does
 
-## What This Project Is
+`open-ralph-wiggum-rust` is a CLI that runs an AI coding agent in a repeated
+loop until the task is done or a limit is reached.
 
-- a Rust port of `open-ralph-wiggum`
-- a compatible CLI that works with the same `.ralph` state directory model
-- an in-progress rewrite focused on parity with the upstream project
+Current capabilities include:
 
-## Project Status
+- iterative loop execution
+- `.ralph` runtime state management
+- task mode with markdown task files
+- `--status`, `--add-context`, and task management commands
+- support for multiple agent backends
+- test coverage for core loop behavior and CLI features
 
-- core CLI surface and runtime loop are implemented
-- `.ralph` state files, task mode, status, and context commands are covered by tests
-- behavior is still being tightened to match the TypeScript reference more closely
+To avoid confusion with the upstream project, the binary name here is
+`ralph-rs`.
 
-## Binary Name
+## Installation
 
-To avoid confusion with the upstream project, this repository uses the binary
-name `ralph-rs`.
-
-- crate/package name: `open-ralph-wiggum-rust`
-- CLI binary name: `ralph-rs`
-
-Examples:
+From the repository root:
 
 ```bash
-cargo run -- --help
-cargo run -- --status
-cargo run -- --list-tasks
+cargo install --path .
 ```
 
-If you install the binary directly, use `ralph-rs` instead of `ralph`.
+This installs the `ralph-rs` binary locally.
 
 ## Quick Start
 
-Prerequisites:
-
-- Rust toolchain with `cargo`
-
-Install from the repository root:
-
 ```bash
-cargo install --path .
+# Show help
+ralph-rs --help
+
+# Run a simple loop
+ralph-rs "Create a hello.txt file and output <promise>COMPLETE</promise> when done." \
+  --max-iterations 5
+
+# Check active loop status
+ralph-rs --status
+
+# Add context for the next iteration
+ralph-rs --add-context "Focus on the failing tests first"
 ```
 
-Common commands:
+If you prefer running from source during development:
 
 ```bash
-cargo fmt
-cargo clippy --all-targets -- -D warnings
-cargo test
-cargo install --path .
 cargo run -- --help
+cargo test
 ```
 
-Basic CLI examples:
+## Main Commands
 
 ```bash
-cargo run -- "Port missing status behavior"
-cargo run -- --status
-cargo run -- --list-tasks
-cargo run -- --add-context "Focus on CLI parity for --status"
+ralph-rs "<prompt>" [options]
+ralph-rs --status
+ralph-rs --list-tasks
+ralph-rs --add-task "description"
+ralph-rs --remove-task 2
+ralph-rs --add-context "hint for next iteration"
+ralph-rs --clear-context
 ```
+
+Useful options:
+
+- `--agent <name>` select the agent backend
+- `--model <name>` choose a model when supported by the backend
+- `--tasks` enable task mode
+- `--max-iterations <n>` cap loop iterations
+- `--min-iterations <n>` require at least a minimum number of iterations
+- `--no-stream` buffer output until the iteration finishes
+- `--no-questions` disable interactive question handling
+- `--no-commit` disable auto-commit behavior
+
+## State Files
+
+Runtime state lives in `.ralph/`.
+
+Important files include:
+
+- `.ralph/ralph-loop.state.json`
+- `.ralph/ralph-history.json`
+- `.ralph/ralph-context.md`
+- `.ralph/ralph-tasks.md`
+- `.ralph/ralph-questions.json`
 
 ## Project Layout
 
-- `src/main.rs` - binary entrypoint
-- `src/lib.rs` - crate root for shared modules and tests
-- `src/cli/` - argument parsing and command models
-- `src/loop/` - iterative loop engine and runtime coordination
-- `src/state/` - `.ralph` state files and persistence helpers
-- `src/prompt/` - prompt assembly and template rendering
-- `src/tasks/` - task markdown parsing and task progression rules
-- `src/git/` - git integration boundary
-- `src/output/` - terminal formatting, ANSI cleanup, and promise detection helpers
-- `src/agents/` - external agent command integration
-- `tests/` - parity and runtime behavior coverage
+- `src/cli/` command-line parsing and option handling
+- `src/loop/` loop execution and runtime coordination
+- `src/state/` `.ralph` file paths, models, and persistence
+- `src/tasks/` task parsing and task management commands
+- `src/context/` context injection commands
+- `src/agents/` external agent integration
+- `src/output/` promise parsing and status rendering
+- `src/git/` snapshotting and git helpers
+- `tests/` integration coverage for CLI and runtime behavior
 
 ## Project Origin
 
-This repository is based on the upstream TypeScript project and rewrites it in
-Rust. It should be understood primarily as a Rust reimplementation of
+This repository is primarily a Rust reimplementation of
 `open-ralph-wiggum`.
 
 The short version of the joke is that Codex helped set up the workflow, and
 Ralph then helped rewrite Ralph in Rust.
 
-## Notes
+## License
 
-- runtime state lives in `.ralph/`
-- the CLI binary name is `ralph-rs` to distinguish it from the upstream `ralph`
+MIT
