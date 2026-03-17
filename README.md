@@ -2,6 +2,9 @@
 
 Rust rewrite of [`open-ralph-wiggum`](https://github.com/Th0rgal/open-ralph-wiggum).
 
+A Rust CLI for iterative agent loops with `.ralph` state, task tracking, and
+status reporting.
+
 This project ports the original TypeScript CLI to Rust while keeping the same
 core idea: an iterative agent loop with `.ralph` state, task tracking, context
 injection, and status reporting.
@@ -53,6 +56,9 @@ ralph-rs --status
 
 # Add context for the next iteration
 ralph-rs --add-context "Focus on the failing tests first"
+
+# Run in tasks mode
+ralph-rs "Implement the next task from the task list" --tasks --max-iterations 10
 ```
 
 If you prefer running from source during development:
