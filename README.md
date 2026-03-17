@@ -9,6 +9,8 @@ injection, and status reporting.
 Status: alpha. The core loop and CLI are working, but parity with the upstream
 project is still in progress.
 
+The binary name in this repository is `ralph-rs`.
+
 ## What It Does
 
 `open-ralph-wiggum-rust` is a CLI that runs an AI coding agent in a repeated
@@ -23,8 +25,8 @@ Current capabilities include:
 - support for multiple agent backends
 - test coverage for core loop behavior and CLI features
 
-To avoid confusion with the upstream project, the binary name here is
-`ralph-rs`.
+Supported backends currently include `opencode`, `claude-code`, `codex`, and
+`copilot`.
 
 ## Installation
 
@@ -57,6 +59,7 @@ If you prefer running from source during development:
 
 ```bash
 cargo run -- --help
+cargo run -- --status
 cargo test
 ```
 
@@ -82,6 +85,8 @@ Useful options:
 - `--no-stream` buffer output until the iteration finishes
 - `--no-questions` disable interactive question handling
 - `--no-commit` disable auto-commit behavior
+
+Use `ralph-rs --help` for the full command surface.
 
 ## State Files
 
