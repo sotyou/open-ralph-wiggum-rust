@@ -49,12 +49,19 @@ Prerequisites:
 
 - Rust toolchain with `cargo`
 
+Install from the repository root:
+
+```bash
+cargo install --path .
+```
+
 Common commands:
 
 ```bash
 cargo fmt
 cargo clippy --all-targets -- -D warnings
 cargo test
+cargo install --path .
 cargo run -- --help
 ```
 
@@ -93,5 +100,4 @@ Ralph then helped rewrite Ralph in Rust.
 ## Notes
 
 - runtime state lives in `.ralph/`
-- the TypeScript reference project is expected at `../open-ralph-wiggum/` during parity work
 - the CLI binary name is `ralph-rs` to distinguish it from the upstream `ralph`
